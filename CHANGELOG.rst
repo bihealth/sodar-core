@@ -8,6 +8,13 @@ Changelog for the **SODAR Core** Django app package. Loosely follows the
 Unreleased
 ==========
 
+Added
+-----
+
+- **Projectroles**
+    - ``get_user_staff_icon()`` common template tag (#2091)
+    - User template tag staff icon rendering (#2091)
+
 Changed
 -------
 
@@ -26,6 +33,12 @@ Fixed
     - Project shortcuts dropdown content padding (#2081)
 - **Timeline**
     - ``TimelineAPI.add_event()`` type hints (#2088)
+
+Removed
+-------
+
+- **Projectroles**
+    - ``project_roles.html`` unused icon variables (#2091)
 
 
 v1.5.2 (2026-11-23)

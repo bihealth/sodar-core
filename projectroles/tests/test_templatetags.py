@@ -276,6 +276,23 @@ class TestProjectrolesCommonTags(TemplateTagTestBase):
         )
         self.assertEqual(c_tags.get_user_superuser_icon(False), expected)
 
+    def test_get_user_staff_icon(self):
+        """Test get_user_staff_icon()"""
+        expected = (
+            '<span title="Staff" data-toggle="tooltip">'
+            '<i class="iconify text-info ml-1" '
+            'data-icon="mdi:account-tie"></i>'
+            '</span>'
+        )
+        self.assertEqual(c_tags.get_user_staff_icon(), expected)
+
+    def test_get_user_staff_icon_tooltip_false(self):
+        """Test get_user_staff_icon() with tooltip=False"""
+        expected = (
+            '<i class="iconify text-info ml-1" data-icon="mdi:account-tie"></i>'
+        )
+        self.assertEqual(c_tags.get_user_staff_icon(False), expected)
+
     def test_get_user_inactive_icon(self):
         """Test get_user_inactive_icon()"""
         expected = (
@@ -298,6 +315,12 @@ class TestProjectrolesCommonTags(TemplateTagTestBase):
         """Test get_user_icon() with superuser"""
         expected = '<i class="iconify" data-icon="mdi:shield-account"></i>'
         self.assertEqual(c_tags.get_user_icon(self.superuser), expected)
+
+    def test_get_user_icon_staff(self):
+        """Test get_user_icon() with staff user"""
+        self.user.is_staff = True
+        expected = '<i class="iconify" data-icon="mdi:account-tie"></i>'
+        self.assertEqual(c_tags.get_user_icon(self.user), expected)
 
     def test_get_user_icon_authenticated_user(self):
         """Test get_user_icon() with regular autheticated user"""
@@ -343,6 +366,28 @@ class TestProjectrolesCommonTags(TemplateTagTestBase):
                 '{}</a><i class="iconify text-info ml-1" '
                 'data-icon="mdi:shield-account"></i></span>'.format(
                     self.user.get_full_name() + ' (superuser)',
+                    user_profile_link,
+                    self.user.username,
+                ),
+            )
+
+    def test_get_user_html_staff(self):
+        """Test get_user_html() with staff user"""
+        self.user.is_staff = True
+        user_profile_link = reverse(
+            'userprofile:detail_public',
+            kwargs={'user': self.user.sodar_uuid},
+        )
+        with self.login(self.user):
+            request = self.req_factory.get(reverse('home'))
+            request.user = self.user
+            self.assertEqual(
+                c_tags.get_user_html(self.user, request),
+                '<span class="sodar-user-html" data-toggle="tooltip" '
+                'data-placement="top" title="{}"><a href="{}">'
+                '{}</a><i class="iconify text-info ml-1" '
+                'data-icon="mdi:account-tie"></i></span>'.format(
+                    self.user.get_full_name() + ' (staff)',
                     user_profile_link,
                     self.user.username,
                 ),
@@ -442,7 +487,7 @@ class TestProjectrolesCommonTags(TemplateTagTestBase):
             )
 
     @override_settings(PROJECTROLES_USER_PROFILE_LINK=False)
-    def test_get_user_badge_with_profile_link_disabled(self):
+    def test_get_user_badge_profile_link_disabled(self):
         """Test get_user_badge() with user profile link disabled"""
         expected = (
             f'<span class="badge badge-primary sodar-obj-badge '
@@ -477,6 +522,28 @@ class TestProjectrolesCommonTags(TemplateTagTestBase):
         with self.login(self.user):
             self.assertEqual(
                 c_tags.get_user_badge(self.user, self.superuser), expected
+            )
+
+    def test_get_user_badge_staff(self):
+        """Test get_user_badge() with superuser"""
+        self.user.is_staff = True
+        user_profile_link = reverse(
+            'userprofile:detail_public',
+            kwargs={'user': self.user.sodar_uuid},
+        )
+        expected = (
+            f'<span class="badge badge-primary sodar-obj-badge '
+            f'sodar-user-badge sodar-user-badge-staff" '
+            f'title="{self.user.get_full_name()}" '
+            f'data-toggle="tooltip" '
+            f'data-uuid="{self.user.sodar_uuid}">'
+            f'<i class="iconify" data-icon="mdi:account-tie"></i> '
+            f'<a class="text-white" href="{user_profile_link}">'
+            f'{self.user.username}</a></span>'
+        )
+        with self.login(self.user):
+            self.assertEqual(
+                c_tags.get_user_badge(self.user, self.user), expected
             )
 
     def test_get_user_badge_inactive(self):

@@ -16,6 +16,8 @@ v1.5.3 (WIP)
 Release Highlights
 ==================
 
+- Add user staff status UI displaying
+- Add get_user_staff_icon() common template tag
 - Update REST API documentation datetime field descriptions
 - Rename project operations dropdown to project shortcuts
 - Fix project shortcuts dropdown content padding

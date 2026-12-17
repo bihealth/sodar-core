@@ -217,6 +217,18 @@ def get_user_superuser_icon(tooltip: bool = True) -> str:
 
 
 @register.simple_tag
+def get_user_staff_icon(tooltip: bool = True) -> str:
+    """Return staff icon for user"""
+    ret = ''
+    if tooltip:
+        ret += '<span title="Staff" data-toggle="tooltip">'
+    ret += '<i class="iconify text-info ml-1" data-icon="mdi:account-tie"></i>'
+    if tooltip:
+        ret += '</span>'
+    return ret
+
+
+@register.simple_tag
 def get_user_inactive_icon(tooltip: bool = True) -> str:
     """Return inactive icon for user"""
     ret = ''
@@ -236,6 +248,8 @@ def get_user_icon(user: User) -> str:
     """Return icon element based on superuser/authenticated/anonymous status"""
     if user.is_superuser:
         icon = 'mdi:shield-account'
+    elif user.is_staff:
+        icon = 'mdi:account-tie'
     elif user.is_authenticated:
         icon = 'mdi:user'
     else:
@@ -261,6 +275,8 @@ def get_user_html(user: User, request: Optional[HttpRequest] = None) -> str:
         title += ' (inactive)'
     elif user.is_superuser:
         title += ' (superuser)'
+    elif user.is_staff:
+        title += ' (staff)'
     ret = (
         '<span class="sodar-user-html{}" data-toggle="tooltip" '
         'data-placement="top" title="{}">'.format(
@@ -278,6 +294,8 @@ def get_user_html(user: User, request: Optional[HttpRequest] = None) -> str:
         ret += '</a>'
     if user.is_superuser:
         ret += get_user_superuser_icon(False)
+    elif user.is_staff:
+        ret += get_user_staff_icon(False)
     if not user.is_active:
         ret += get_user_inactive_icon(False)
     ret += '</span>'
@@ -304,6 +322,10 @@ def get_user_badge(
         icon = 'mdi:shield-account'
         variant = 'primary'
         user_class = 'superuser'
+    elif user.is_staff:
+        icon = 'mdi:account-tie'
+        variant = 'primary'
+        user_class = 'staff'
     else:
         icon = 'mdi:account'
         variant = 'primary'

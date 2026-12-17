@@ -98,6 +98,11 @@ projects:
 
     Currently, only superusers can assign owner roles for top level categories.
 
+Django's **staff** role is displayed in user interfaces where users are present.
+Currently, there are no special permissions provided to staff level users in
+SODAR Core, but downstream sites using the framework may introduce their own
+staff-level functionality.
+
 New types of roles can be defined for third party apps by extending the default
 model's database table in the projectroles app. Existing SODAR Core apps do not
 fully support custom roles at the moment, but extended support is planned in a
