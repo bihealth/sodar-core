@@ -18,6 +18,7 @@ Release Highlights
 
 - Update REST API documentation datetime field descriptions
 - Upgrade critical dependencies
+- General bug fixes and minor updates
 
 Breaking Changes
 ================

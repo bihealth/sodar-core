@@ -14,6 +14,7 @@ Changed
 - **General**
     - Upgrade to Django v5.2.20 (#2085)
     - Update REST API documentation datetime field descriptions (#2084)
+    - Update CI checkout for simpler tag fetching (#2083)
 
 
 v1.5.2 (2026-11-23)
