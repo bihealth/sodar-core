@@ -10,6 +10,24 @@ older SODAR Core version. For a complete list of changes in current and previous
 releases, see the :ref:`full changelog<changelog>`.
 
 
+v1.5.3 (WIP)
+************
+
+Release Highlights
+==================
+
+- Upgrade critical dependencies
+
+Breaking Changes
+================
+
+System Prerequisites
+--------------------
+
+Django Version
+    The minimum Django version has been bumped to v5.2.20.
+
+
 v1.5.2 (2026-11-23)
 *******************
 
