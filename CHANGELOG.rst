@@ -14,6 +14,9 @@ Added
 - **Projectroles**
     - ``get_user_staff_icon()`` common template tag (#2091)
     - User template tag staff icon rendering (#2091)
+    - ``get_user_icon()`` inactive user support (#2093)
+- **Userprofile**
+    - ``UserDetailView`` user status displaying (#2093)
 
 Changed
 -------

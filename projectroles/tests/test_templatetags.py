@@ -332,6 +332,13 @@ class TestProjectrolesCommonTags(TemplateTagTestBase):
         expected = '<i class="iconify" data-icon="mdi:incognito"></i>'
         self.assertEqual(c_tags.get_user_icon(AnonymousUser()), expected)
 
+    def test_get_user_icon_inactive(self):
+        """Test get_user_icon() with inactive user"""
+        self.superuser.is_active = False
+        # Inactive status overrides superuser status
+        expected = '<i class="iconify" data-icon="mdi:account-off"></i>'
+        self.assertEqual(c_tags.get_user_icon(self.superuser), expected)
+
     def test_get_user_html(self):
         """Test get_user_html()"""
         user_profile_link = reverse(

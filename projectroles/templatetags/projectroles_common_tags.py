@@ -246,7 +246,9 @@ def get_user_inactive_icon(tooltip: bool = True) -> str:
 @register.simple_tag
 def get_user_icon(user: User) -> str:
     """Return icon element based on superuser/authenticated/anonymous status"""
-    if user.is_superuser:
+    if not user.is_anonymous and not user.is_active:
+        icon = 'mdi:account-off'
+    elif user.is_superuser:
         icon = 'mdi:shield-account'
     elif user.is_staff:
         icon = 'mdi:account-tie'

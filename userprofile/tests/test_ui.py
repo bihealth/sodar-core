@@ -34,6 +34,7 @@ APP_NAME_PR = 'projectroles'
 UPDATE_BTN_ID = 'sodar-user-btn-update'
 SETTING_BTN_ID = 'sodar-user-btn-settings'
 EMAIL_ADD_BTN_ID = 'sodar-user-btn-email-add'
+STATUS_BADGE_ID = 'sodar-user-status-badge'
 
 
 @override_settings(AUTH_LDAP_USERNAME_DOMAIN='EXAMPLE')
@@ -152,6 +153,52 @@ class TestUserDetailView(
             (self.ldap_user, 0),
         ]
         self.assert_element_count(expected, self.url_public, SETTING_BTN_ID)
+
+    def test_status_badge_regular(self):
+        """Test status badge rendering with regular user"""
+        self.login_and_redirect(self.local_user, self.url_public)
+        # Badge should not be displayed
+        with self.assertRaises(NoSuchElementException):
+            self.selenium.find_element(By.ID, STATUS_BADGE_ID)
+
+    def test_status_badge_inactive(self):
+        """Test status badge rendering with inactive user"""
+        self.local_user.is_active = False
+        self.local_user.save()
+        # Log in as different user due to inactive status
+        self.login_and_redirect(self.superuser, self.url_public)
+        self.wait_for_icon_update()
+        elem = self.selenium.find_element(By.ID, STATUS_BADGE_ID)
+        self.assertEqual(elem.text, 'Inactive')
+        self.assertIn('badge-secondary', elem.get_attribute('class'))
+        icon = elem.find_element(By.TAG_NAME, 'svg')
+        self.assertEqual(icon.get_attribute('data-icon'), 'mdi:account-off')
+
+    def test_status_badge_superuser(self):
+        """Test status badge rendering with superuser"""
+        self.local_user.is_superuser = True
+        self.local_user.save()
+        # Log in as different user due to inactive status
+        self.login_and_redirect(self.local_user, self.url_public)
+        self.wait_for_icon_update()
+        elem = self.selenium.find_element(By.ID, STATUS_BADGE_ID)
+        self.assertEqual(elem.text, 'Superuser')
+        self.assertIn('badge-info', elem.get_attribute('class'))
+        icon = elem.find_element(By.TAG_NAME, 'svg')
+        self.assertEqual(icon.get_attribute('data-icon'), 'mdi:shield-account')
+
+    def test_status_badge_staff(self):
+        """Test status badge rendering with staff user"""
+        self.local_user.is_staff = True
+        self.local_user.save()
+        # Log in as different user due to inactive status
+        self.login_and_redirect(self.local_user, self.url_public)
+        self.wait_for_icon_update()
+        elem = self.selenium.find_element(By.ID, STATUS_BADGE_ID)
+        self.assertEqual(elem.text, 'Staff')
+        self.assertIn('badge-info', elem.get_attribute('class'))
+        icon = elem.find_element(By.TAG_NAME, 'svg')
+        self.assertEqual(icon.get_attribute('data-icon'), 'mdi:account-tie')
 
     def test_add_email_button(self):
         """Test existence of add email button"""

@@ -1,3 +1,5 @@
+{% load projectroles_common_tags %}
+
 <div class="card" id="sodar-user-details-card">
   <div class="card-header">
     <h4>
@@ -42,6 +44,23 @@
       <dd class="col-md-10">{{ user.date_joined | date:'Y-m-d H:i' }}</dd>
       <dt class="col-md-2">Authentication</dt>
       <dd class="col-md-10">{{ user.get_auth_type }}</dd>
+      {% if not user.is_active or user.is_superuser or user.is_staff %}
+        <dt class="col-md-2">Status</dt>
+        <dd class="col-md-10">
+          <div class="badge badge-pill badge-{% if not user.is_active %}secondary{% else %}info{% endif %}"
+               id="sodar-user-status-badge">
+            {% get_user_icon user as user_icon %}
+            {{ user_icon|safe }}
+            {% if not user.is_active %}
+              Inactive
+            {% elif user.is_superuser %}
+              Superuser
+            {% else %}
+              Staff
+            {% endif %}
+          </div>
+        </dd>
+      {% endif %}
     </dl>
   </div>
 </div>
