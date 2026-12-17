@@ -1036,9 +1036,9 @@ class RemoteProjectAccessAjaxView(SODARBaseProjectAjaxView):
 
 class SidebarContentAjaxView(SODARBaseProjectAjaxView):
     """
-    Return sidebar and project dropdown links to be displayed in a client-side
+    Return sidebar and nav dropdown links to be displayed in a client-side
     application. This can be used as an alternative to rendering server-side
-    sidebar and project dropdonwn elements.
+    sidebar and nav dropdown elements.
 
     All returned links are inactive by default. To get correct "active"
     attribute for each of the links, you must provide the app_name as GET
