@@ -971,8 +971,8 @@ class ProjectInviteRetrieveAPIView(
 
     **Returns:**
 
-    - ``date_created``: Creation datetime string (YYYY-MM-DDThh:mm:ssZ)
-    - ``date_expire``: Expiry datetime string (YYYY-MM-DDThh:mm:ssZ)
+    - ``date_created``: Creation datetime string (ISO 8601 format)
+    - ``date_expire``: Expiry datetime string (ISO 8601 format)
     - ``email``: Email of invited user (string)
     - ``issuer``: UUID of issuing user (string)
     - ``message``: Optional invite message (string)

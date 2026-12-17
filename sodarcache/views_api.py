@@ -88,7 +88,7 @@ class CacheItemRetrieveAPIView(
 
     - ``app_name``: Name of app to which the item belongs (string)
     - ``data``: Item data (JSON)
-    - ``date_modified``: Item modification datetime (YYYY-MM-DDThh:mm:ssZ)
+    - ``date_modified``: Item modification datetime (ISO 8601 format)
     - ``name``: Item name (string)
     - ``project``: Project UUID (string)
     - ``user``: UUID of user who created the item (string)

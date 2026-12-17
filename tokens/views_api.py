@@ -85,7 +85,7 @@ class TokenCreateLoginAPIView(TokensAPIVersioningMixin, APIView):
     **Returns:**
 
     - ``delete_count``: Number of deleted previous tokens for the user (integer)
-    - ``expiry``: Expiry datetime for token (YYYY-MM-DDThh:mm:ssZ or None)
+    - ``expiry``: Expiry datetime for token (ISO 8601 format or None)
     - ``sodar_label``: Token text label (string)
     - ``token``: One-time visible API token (string)
     - ``user_uuid`` User ``sodar_uuid`` value (string)

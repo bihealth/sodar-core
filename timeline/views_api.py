@@ -145,7 +145,7 @@ class TimelineEventRetrieveAPIView(TimelineAPIVersioningMixin, RetrieveAPIView):
         - ``extra_data``: Status extra data (JSON or None)
         - ``sodar_uuid``: Status UUID (string)
         - ``status_type``: Status type (string)
-        - ``timestamp``: Status datetime (YYYY-MM-DDThh:mm:ssZ)
+        - ``timestamp``: Status datetime (ISO 8601 format)
     - ``user``: UUID of user who created the event (string or None)
 
     **Version Changes:**

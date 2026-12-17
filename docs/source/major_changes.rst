@@ -16,6 +16,7 @@ v1.5.3 (WIP)
 Release Highlights
 ==================
 
+- Update REST API documentation datetime field descriptions
 - Upgrade critical dependencies
 
 Breaking Changes
