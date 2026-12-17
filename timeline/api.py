@@ -232,11 +232,11 @@ class TimelineAPI:
         event_name: str,
         description: str,
         classified: bool = False,
-        extra_data: dict = None,
-        status_type: str = None,
-        status_desc: str = None,
-        status_extra_data: dict = None,
-        plugin_name: str = None,
+        extra_data: Optional[dict] = None,
+        status_type: Optional[str] = None,
+        status_desc: Optional[str] = None,
+        status_extra_data: Optional[dict] = None,
+        plugin_name: Optional[str] = None,
     ) -> TimelineEvent:
         """
         Create and save a timeline event.

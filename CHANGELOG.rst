@@ -16,6 +16,12 @@ Changed
     - Update REST API documentation datetime field descriptions (#2084)
     - Update CI checkout for simpler tag fetching (#2083)
 
+Fixed
+-----
+
+- **Timeline**
+    - ``TimelineAPI.add_event()`` type hints (#2088)
+
 
 v1.5.2 (2026-11-23)
 ===================
