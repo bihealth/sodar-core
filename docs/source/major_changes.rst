@@ -18,6 +18,7 @@ Release Highlights
 
 - Update REST API documentation datetime field descriptions
 - Rename project operations dropdown to project shortcuts
+- Fix project shortcuts dropdown content padding
 - Upgrade critical dependencies
 - General bug fixes and minor updates
 

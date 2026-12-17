@@ -22,6 +22,8 @@ Changed
 Fixed
 -----
 
+- **Projectroles**
+    - Project shortcuts dropdown content padding (#2081)
 - **Timeline**
     - ``TimelineAPI.add_event()`` type hints (#2088)
 

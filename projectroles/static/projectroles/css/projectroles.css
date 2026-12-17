@@ -558,6 +558,14 @@ a.sodar-pr-btn-copy-secret i {
   padding-left: 7px;
   padding-right: 7px;
 }
+@supports (-moz-appearance:none) {
+  .sodar-pr-content-header-btn button {
+    padding-top: 2px;
+  }
+  .sodar-pr-content-header-btn button:after {
+    margin-bottom: -1px;
+  }
+}
 
 #sodar-pr-project-ops-btn {
   z-index: 1030; /* Needs to be over 1020 to get past sticky-top */
