@@ -91,19 +91,19 @@
     {% endif %}
   {% endif %}
 
-  {# README #}
+  {# Readme #}
   <div class="card" id="sodar-pr-details-card-readme">
     <div class="card-header">
-      <h4><i class="iconify" data-icon="mdi:book-open-page-variant"></i> ReadMe</h4>
+      <h4><i class="iconify" data-icon="mdi:book-open-page-variant"></i> Readme</h4>
     </div>
     <div class="card-body sodar-markdown-content">
       {% if object.readme|length > 0 %}
         {{ object.readme | safe_markdown }}
       {% else %}
         <p>
-          No ReadMe is currently set for this {% get_display_name object.type title=False %}.
+          No readme is currently set for this {% get_display_name object.type title=False %}.
           {% if can_update_project %}
-           <a href="{% url 'projectroles:update' project=object.sodar_uuid %}#div_id_readme">You can update the ReadMe here</a>.
+           <a href="{% url 'projectroles:update' project=object.sodar_uuid %}#div_id_readme">You can update the readme here</a>.
           {% endif %}
         </p>
       {% endif %}
@@ -213,8 +213,8 @@
     }
     if ($('#sodar-pr-details-card-readme').length) {
       tour.addStep('project_readme_card', {
-        title: '{% get_display_name 'PROJECT' title=True %} ReadMe',
-        text: `The {% get_display_name 'PROJECT' %} ReadMe document is displayed
+        title: '{% get_display_name 'PROJECT' title=True %} Readme',
+        text: `The {% get_display_name 'PROJECT' %} readme document is displayed
         here. It can be used for e.g. pinning important links and updates for
         members.`,
         attachTo: '#sodar-pr-details-card-readme top',

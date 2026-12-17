@@ -15,6 +15,7 @@ Changed
     - Upgrade to Django v5.2.20 (#2085)
     - Update REST API documentation datetime field descriptions (#2084)
     - Update CI checkout for simpler tag fetching (#2083)
+    - Unify "readme" spelling (#2080)
 - **Projectroles**
     - Rename project operations dropdown to project shortcuts (#2087)
 

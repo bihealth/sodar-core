@@ -390,7 +390,7 @@ class ProjectFileView(
             APP_NAME, 'allow_public_links', project=project
         )
 
-        # Get folder ReadMe
+        # Get folder Readme
         folder_pk = (
             Folder.objects.get(sodar_uuid=self.kwargs['folder']).pk
             if 'folder' in self.kwargs

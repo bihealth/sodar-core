@@ -187,6 +187,7 @@ class TestFolderRetrieveUpdateDestroyAPIView(FilesfoldersAPIViewTestBase):
             'sodar_uuid': str(self.folder.sodar_uuid),
         }
         self.assertEqual(json.loads(response.content), expected)
+        print(json.loads(response.content))
 
     def test_get_invalid_uuid(self):
         """Test GET with invalid UUID"""
