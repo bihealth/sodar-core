@@ -20,6 +20,10 @@
     table#sodar-aa-list-table tr td:nth-child(6) {
       width: 75px;
     }
+    /* Copied from bootstrap5: https://getbootstrap.com/docs/5.0/utilities/interactions/#pointer-events */
+    .pe-none {
+      pointer-events: none;
+    }
     /* Responsive modifications */
     @media screen and (max-width: 1100px) {
       table#sodar-aa-list-table thead tr th:nth-child(3),
@@ -66,7 +70,9 @@
             <th>Created</th>
             <th>Expiry</th>
             <th>Status</th>
-            <th></th>
+            {% if request.user.is_superuser %}
+              <th></th>
+            {% endif %}
           </tr>
         </thead>
         <tbody>
@@ -79,16 +85,17 @@
                 </a>
               </td>
               <td>{% get_user_html a.user request as user_html %}{{ user_html|safe }}</td>
-              <td>{{ a.date_created | date:'Y-m-d H:i:s' }}</td>
+              <td>{{ a.date_created | date:'Y-m-d H:i' }}</td>
               <td>{{ a.date_expire | date:'Y-m-d' }}</td>
               <td>
                 <button class="btn sodar-list-btn
                   {% if not a.is_expired and a.active %}btn-success
                   {% elif not a.is_expired and not a.active %} btn-warning
                   {% else %} btn-danger{% endif %}
-                  {% if request.user.is_superuser %} js-change-alert-state-button {% endif %}"
+                  {% if request.user.is_superuser %} js-change-alert-state-button
+                  {% else %} pe-none {% endif %}"
                   type="button" data-url="{% url 'adminalerts:ajax_active_toggle' adminalert=a.sodar_uuid %}"
-                  {% if a.is_expired or not request.user.is_superuser %}disabled{% endif %}>
+                  {% if a.is_expired %}disabled{% endif %}>
                   {% if a.is_expired %}
                     EXPIRED
                   {% elif a.active %}
@@ -98,8 +105,8 @@
                   {% endif %}
                 </button>
               </td>
-              <td>
-                {% if request.user.is_superuser %}
+              {% if request.user.is_superuser %}
+                <td>
                   <button class="btn btn-secondary dropdown-toggle sodar-list-dropdown"
                           type="button" data-toggle="dropdown" aria-expanded="false">
                     <i class="iconify" data-icon="mdi:cog"></i>
@@ -116,8 +123,8 @@
                       Delete Alert
                     </a>
                   </div>
-                {% endif %}
-              </td>
+                </td>
+              {% endif %}
             </tr>
           {% endfor %}
           {% if not object_list %}
