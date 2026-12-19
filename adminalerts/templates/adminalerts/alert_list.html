@@ -20,6 +20,10 @@
     table#sodar-aa-list-table tr td:nth-child(6) {
       width: 75px;
     }
+    /* Copied from bootstrap5: https://getbootstrap.com/docs/5.0/utilities/interactions/#pointer-events */
+    .pe-none {
+      pointer-events: none;
+    }
     /* Responsive modifications */
     @media screen and (max-width: 1100px) {
       table#sodar-aa-list-table thead tr th:nth-child(3),
@@ -88,9 +92,10 @@
                   {% if not a.is_expired and a.active %}btn-success
                   {% elif not a.is_expired and not a.active %} btn-warning
                   {% else %} btn-danger{% endif %}
-                  {% if request.user.is_superuser %} js-change-alert-state-button {% endif %}"
+                  {% if request.user.is_superuser %} js-change-alert-state-button
+                  {% else %} pe-none {% endif %}"
                   type="button" data-url="{% url 'adminalerts:ajax_active_toggle' adminalert=a.sodar_uuid %}"
-                  {% if a.is_expired or not request.user.is_superuser %}disabled{% endif %}>
+                  {% if a.is_expired %}disabled{% endif %}>
                   {% if a.is_expired %}
                     EXPIRED
                   {% elif a.active %}
