@@ -63,8 +63,6 @@ class AdminAlertListView(LoggedInPermissionMixin, ListView):
         settings, 'ADMINALERTS_PAGINATION', DEFAULT_PAGINATION
     )
     permission_required = 'adminalerts.view_list'
-    slug_field = 'sodar_uuid'
-    slug_url_kwarg = 'adminalert'
     template_name = 'adminalerts/alert_list.html'
 
     def get_queryset(self):
